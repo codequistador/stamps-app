@@ -13,6 +13,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const generateBtn = document.getElementById('generateBtn');
     const nameInput = document.getElementById('nameInput');
     const topicInput = document.getElementById('topicInput');
+    const dateInput = document.getElementById('dateInput');
+    
+    // Set default date to today
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    dateInput.value = `${year}-${month}-${day}`;
     
     // Generate on button click
     generateBtn.addEventListener('click', generateStamps);
@@ -26,6 +34,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Enter') generateStamps();
     });
     
+    dateInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') generateStamps();
+    });
+    
     // Generate initial stamps
     generateStamps();
 });
@@ -33,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function generateStamps() {
     const name = document.getElementById('nameInput').value.trim() || 'JOHN DOE';
     const topic = document.getElementById('topicInput').value.trim() || 'PARIS';
+    const dateInput = document.getElementById('dateInput').value;
     const container = document.getElementById('stampsContainer');
     
     container.innerHTML = '';
@@ -59,7 +72,7 @@ function generateStamps() {
         
         const dateSpan = document.createElement('div');
         dateSpan.className = 'stamp-date';
-        dateSpan.textContent = getCurrentDate();
+        dateSpan.textContent = formatDate(dateInput);
         
         stampDiv.appendChild(nameSpan);
         stampDiv.appendChild(topicSpan);
@@ -89,12 +102,22 @@ function generateStamps() {
     });
 }
 
-function getCurrentDate() {
-    const now = new Date();
-    const day = String(now.getDate()).padStart(2, '0');
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const year = now.getFullYear();
-    return `${day}.${month}.${year}`;
+function formatDate(dateString) {
+    if (!dateString) {
+        // Fallback to current date if no date is provided
+        const now = new Date();
+        const day = String(now.getDate()).padStart(2, '0');
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const year = now.getFullYear();
+        return `${month}/${day}/${year}`;
+    }
+    
+    // Parse the date string (format: YYYY-MM-DD)
+    const date = new Date(dateString + 'T00:00:00'); // Add time to avoid timezone issues
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = date.getFullYear();
+    return `${month}/${day}/${year}`;
 }
 
 async function saveStamp(index, format) {
