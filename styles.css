@@ -1,0 +1,518 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+header p {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+.controls {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+    display: flex;
+    gap: 20px;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.input-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    font-family: 'Courier New', monospace;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.btn-primary {
+    padding: 12px 30px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background: #5568d3;
+}
+
+.stamps-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.stamp-wrapper {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.stamp-wrapper h3 {
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 1.1em;
+}
+
+.stamp {
+    position: relative;
+    display: inline-block;
+    margin: 20px auto;
+    padding: 20px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.stamp:hover {
+    transform: scale(1.05);
+}
+
+.stamp-actions {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-save {
+    padding: 8px 16px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-save:hover {
+    background: #218838;
+}
+
+/* Style 1: Classic Rectangular */
+.stamp-style1 {
+    width: 280px;
+    height: 180px;
+    border: 4px solid #000;
+    border-radius: 8px;
+    background: #fff;
+    position: relative;
+    padding: 15px;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000;
+}
+
+.stamp-style1::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 2px dashed #333;
+    border-radius: 4px;
+    opacity: 0.3;
+}
+
+.stamp-style1 .stamp-name {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.stamp-style1 .stamp-topic {
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stamp-style1 .stamp-date {
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Style 2: Circular Classic */
+.stamp-style2 {
+    width: 200px;
+    height: 200px;
+    border: 5px solid #8B4513;
+    border-radius: 50%;
+    background: #fff;
+    position: relative;
+    padding: 20px;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #8B4513;
+}
+
+.stamp-style2::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 160px;
+    height: 160px;
+    border: 2px solid #8B4513;
+    border-radius: 50%;
+}
+
+.stamp-style2 .stamp-name {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.stamp-style2 .stamp-topic {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.stamp-style2 .stamp-date {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* Style 3: Vintage Square */
+.stamp-style3 {
+    width: 240px;
+    height: 240px;
+    border: 6px double #000;
+    background: #f5f5dc;
+    position: relative;
+    padding: 20px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+}
+
+.stamp-style3::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 2px solid #8B4513;
+}
+
+.stamp-style3 .stamp-name {
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 2px solid #000;
+    padding-bottom: 5px;
+    width: 80%;
+    text-align: center;
+}
+
+.stamp-style3 .stamp-topic {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 32px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+.stamp-style3 .stamp-date {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Style 4: Modern Rectangular with Lines */
+.stamp-style4 {
+    width: 300px;
+    height: 150px;
+    border: 3px solid #0066cc;
+    background: #fff;
+    position: relative;
+    padding: 15px;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 5px #0066cc;
+}
+
+.stamp-style4::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: repeating-linear-gradient(
+        90deg,
+        #0066cc 0px,
+        #0066cc 10px,
+        transparent 10px,
+        transparent 20px
+    );
+}
+
+.stamp-style4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: repeating-linear-gradient(
+        90deg,
+        #0066cc 0px,
+        #0066cc 10px,
+        transparent 10px,
+        transparent 20px
+    );
+}
+
+.stamp-style4 .stamp-name {
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #0066cc;
+}
+
+.stamp-style4 .stamp-topic {
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #000;
+}
+
+.stamp-style4 .stamp-date {
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #666;
+}
+
+/* Style 5: Ornate Border */
+.stamp-style5 {
+    width: 260px;
+    height: 200px;
+    border: 4px solid #8B0000;
+    background: #fff;
+    position: relative;
+    padding: 20px;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 6px #8B0000;
+}
+
+.stamp-style5::before {
+    content: '✈';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 30px;
+    background: #fff;
+    padding: 0 10px;
+    color: #8B0000;
+}
+
+.stamp-style5::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    border: 2px solid #8B0000;
+    border-style: dashed;
+}
+
+.stamp-style5 .stamp-name {
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+    width: 90%;
+}
+
+.stamp-style5 .stamp-topic {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 26px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-align: center;
+    color: #8B0000;
+}
+
+.stamp-style5 .stamp-date {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* Style 6: Minimalist Modern */
+.stamp-style6 {
+    width: 280px;
+    height: 160px;
+    border: 2px solid #333;
+    background: #fff;
+    position: relative;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.stamp-style6::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    border-right: 2px solid #333;
+    border-bottom: 2px solid #333;
+}
+
+.stamp-style6::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    border-left: 2px solid #333;
+    border-top: 2px solid #333;
+}
+
+.stamp-style6 .stamp-name {
+    font-size: 14px;
+    font-weight: normal;
+    text-align: left;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #666;
+    margin-left: 50px;
+}
+
+.stamp-style6 .stamp-topic {
+    font-size: 36px;
+    font-weight: 300;
+    text-align: center;
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: #000;
+}
+
+.stamp-style6 .stamp-date {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-size: 10px;
+    font-weight: normal;
+    color: #999;
+    letter-spacing: 1px;
+}
+
+/* Common stamp text styles */
+.stamp-name,
+.stamp-topic,
+.stamp-date {
+    font-family: 'Courier New', monospace;
+}
+

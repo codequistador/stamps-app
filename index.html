@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passport Stamp Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Passport Stamp Generator</h1>
+            <p>Create custom passport stamps with your name and topic</p>
+        </header>
+
+        <div class="controls">
+            <div class="input-group">
+                <label for="nameInput">Name:</label>
+                <input type="text" id="nameInput" placeholder="Enter name" value="JOHN DOE">
+            </div>
+            <div class="input-group">
+                <label for="topicInput">Topic:</label>
+                <input type="text" id="topicInput" placeholder="Enter topic" value="PARIS">
+            </div>
+            <button id="generateBtn" class="btn-primary">Generate Stamps</button>
+        </div>
+
+        <div class="stamps-container" id="stampsContainer">
+            <!-- Stamps will be generated here -->
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
